@@ -11,7 +11,7 @@ const PHONE_NUMBER_ID = process.env.PHONE_NUMBER_ID;
 
 // Rota de verificação do webhook (GET)
 app.get('/webhook', (req, res) => {
-  const verify_token = "meu_token_verificacao"; // Token que você define
+  const verify_token = "cmj3WRZ-jag2xmh2dzf"; // Token que você define
   const mode = req.query['hub.mode'];
   const token = req.query['hub.verify_token'];
   const challenge = req.query['hub.challenge'];
@@ -35,11 +35,11 @@ app.post('/webhook', async (req, res) => {
           const from = message.from;
           const text = message.text?.body?.toLowerCase() || "";
 
-          let reply = "👋 Olá! Digite: 1 - Vendas | 2 - Suporte | 3 - Financeiro";
+          let reply = "👋 Olá! Digite: 1 - RH | 2 - SESMT | 3 - Ambulatório";
 
-          if (text === "1") reply = "Você escolheu Vendas. Deseja falar com um atendente humano?";
+          if (text === "1") reply = "RH: insira a alteração do ponto?";
           else if (text === "2") reply = "Suporte técnico: descreva seu problema.";
-          else if (text === "3") reply = "Financeiro: deseja 2ª via de boleto ou falar com o setor?";
+          else if (text === "3") reply = "Insira sua mátricula";
 
           await axios.post(`https://graph.facebook.com/v19.0/${PHONE_NUMBER_ID}/messages`, {
             messaging_product: "whatsapp",
@@ -60,5 +60,5 @@ app.post('/webhook', async (req, res) => {
 });
 
 // Inicia servidor
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3000; // pega a porta do Render, se não houver usa 3000
 app.listen(PORT, () => console.log(`Webhook rodando na porta ${PORT}`));
